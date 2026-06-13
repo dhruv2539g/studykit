@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fast student toolkit with GPA, CGPA, attendance, grade prediction, and CGPA percentage calculators.">
+  <title>StudyKit | Student Calculators</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#dashboard" aria-label="StudyKit home">
+      <span class="brand-mark">SK</span>
+      <span>StudyKit</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#gpa">GPA</a>
+      <a href="#cgpa">CGPA</a>
+      <a href="#attendance">Attendance</a>
+      <a href="#predictor">Predictor</a>
+      <a href="#converter">Converter</a>
+    </nav>
+    <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="dashboard" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="dashboard-copy">
+        <p class="eyebrow">Student toolkit</p>
+        <h1 id="dashboard-title">Calculators that help you plan the semester.</h1>
+        <p class="lede">Track marks, credits, attendance, and grade goals in one GitHub Pages-ready website. Your entries stay in this browser.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#gpa">Start calculating</a>
+          <button class="button secondary" id="resetAll" type="button">Reset saved data</button>
+        </div>
+      </div>
+      <div class="visual-panel" aria-label="Semester progress snapshot">
+        <div class="orbital-grid">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="metric-card">
+          <small>Saved CGPA</small>
+          <strong id="savedCgpa">0.00</strong>
+          <span>updates after calculation</span>
+        </div>
+        <div class="mini-chart" aria-hidden="true">
+          <i style="height: 44%"></i>
+          <i style="height: 64%"></i>
+          <i style="height: 52%"></i>
+          <i style="height: 78%"></i>
+          <i style="height: 70%"></i>
+          <i style="height: 88%"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-grid" aria-label="Student calculators">
+      <article class="tool-card wide" id="gpa">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Credit weighted</p>
+            <h2>GPA Calculator</h2>
+          </div>
+          <button class="icon-button" id="addCourse" type="button" aria-label="Add course" title="Add course">+</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Credits</th>
+                <th>Grade point</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="courseRows"></tbody>
+          </table>
+        </div>
+        <div class="result-row">
+          <div>
+            <small>Total credits</small>
+            <strong id="totalCredits">0</strong>
+          </div>
+          <div>
+            <small>GPA</small>
+            <strong id="gpaResult">0.00</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="tool-card" id="cgpa">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Semesters</p>
+            <h2>CGPA Calculator</h2>
+          </div>
+        </div>
+        <label>Previous CGPA
+          <input id="previousCgpa" type="number" min="0" max="10" step="0.01" placeholder="8.20">
+        </label>
+        <label>Completed semesters
+          <input id="semesterCount" type="number" min="0" max="20" step="1" placeholder="4">
+        </label>
+        <label>Current semester GPA
+          <input id="currentGpa" type="number" min="0" max="10" step="0.01" placeholder="8.70">
+        </label>
+        <div class="result-box">
+          <small>New CGPA</small>
+          <strong id="cgpaResult">0.00</strong>
+        </div>
+      </article>
+
+      <article class="tool-card" id="attendance">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Bunk planner</p>
+            <h2>Attendance Calculator</h2>
+          </div>
+        </div>
+        <label>Classes attended
+          <input id="classesAttended" type="number" min="0" step="1" placeholder="38">
+        </label>
+        <label>Total classes
+          <input id="totalClasses" type="number" min="0" step="1" placeholder="45">
+        </label>
+        <label>Required percentage
+          <input id="requiredAttendance" type="number" min="1" max="100" step="1" value="75">
+        </label>
+        <div class="progress" aria-hidden="true"><span id="attendanceBar"></span></div>
+        <div class="result-box">
+          <small id="attendanceLabel">Current attendance</small>
+          <strong id="attendanceResult">0%</strong>
+          <p id="attendanceAdvice">Enter your classes to see the status.</p>
+        </div>
+      </article>
+
+      <article class="tool-card" id="predictor">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Marks goal</p>
+            <h2>Grade Predictor</h2>
+          </div>
+        </div>
+        <label>Internal marks earned
+          <input id="internalMarks" type="number" min="0" step="0.5" placeholder="32">
+        </label>
+        <label>Target total marks
+          <input id="targetMarks" type="number" min="0" step="0.5" placeholder="75">
+        </label>
+        <label>Final exam weight
+          <input id="finalWeight" type="number" min="1" max="100" step="1" value="60">
+        </label>
+        <div class="result-box">
+          <small>Needed in final</small>
+          <strong id="neededMarks">0</strong>
+          <p id="predictorAdvice">Set a target to see what you need.</p>
+        </div>
+      </article>
+
+      <article class="tool-card" id="converter">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Common formula</p>
+            <h2>CGPA to Percentage</h2>
+          </div>
+        </div>
+        <label>CGPA
+          <input id="convertCgpa" type="number" min="0" max="10" step="0.01" placeholder="8.6">
+        </label>
+        <label>Multiplier
+          <select id="multiplier">
+            <option value="9.5">CBSE-style: CGPA x 9.5</option>
+            <option value="10">Direct: CGPA x 10</option>
+            <option value="9.3">University style: CGPA x 9.3</option>
+          </select>
+        </label>
+        <div class="result-box">
+          <small>Estimated percentage</small>
+          <strong id="percentageResult">0%</strong>
+        </div>
+      </article>
+
+      <article class="tool-card" id="notes">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Local notes</p>
+            <h2>Semester Notes</h2>
+          </div>
+        </div>
+        <textarea id="notesBox" rows="8" placeholder="Add exam dates, assignment reminders, or subject goals..."></textarea>
+        <p class="muted">Notes save automatically in this browser.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for students who want useful tools, not a long empty scaffold.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
